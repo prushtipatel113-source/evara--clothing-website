@@ -972,3 +972,328 @@ button:hover {
     }
 }
 
+/* =========================================
+   EVARA — MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* HEADER */
+    .header {
+        height: 65px;
+        padding: 0 18px;
+    }
+
+    .logo {
+        width: 50px;
+        height: 50px;
+        font-size: 9px;
+        letter-spacing: 0.3px;
+    }
+
+    .header-icons {
+        gap: 12px;
+        font-size: 19px;
+    }
+
+
+    /* NAVBAR */
+    .navbar {
+        height: auto;
+        min-height: 50px;
+        padding: 12px 10px;
+        gap: 12px 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar a {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+
+    /* HERO */
+    .hero {
+        height: 500px;
+        min-height: 500px;
+    }
+
+    .fashion-slider {
+        height: 500px;
+    }
+
+    .slider-track {
+        height: 500px;
+    }
+
+    .slider-track img {
+        width: 180px;
+        height: 500px;
+        margin-right: 6px;
+    }
+
+    .hero-content {
+        width: 92%;
+        max-width: 100%;
+    }
+
+    .hero-content p:first-child {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+        letter-spacing: 3px;
+        margin: 15px 0;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 10px;
+    }
+
+
+    /* PRODUCTS */
+    .products-section {
+        padding: 50px 18px;
+    }
+
+    .products-section > p {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .products-section h2 {
+        font-size: 28px;
+        margin: 12px 0 30px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 260px;
+    }
+
+    .product h3 {
+        margin: 12px 10px 6px;
+        font-size: 13px;
+    }
+
+    .product p {
+        margin: 0 10px 12px;
+        font-size: 13px;
+    }
+
+    .product button {
+        margin: 0 10px 15px;
+        padding: 10px 12px;
+        font-size: 9px;
+    }
+
+
+    /* CATEGORIES */
+    .categories {
+        padding: 50px 18px;
+    }
+
+    .categories h2 {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+
+    .category-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .category img {
+        height: 400px;
+        object-fit: contain;
+    }
+
+    .category h3 {
+        font-size: 23px;
+        margin: 15px 0 10px;
+    }
+
+    .category button {
+        width: calc(100% - 30px);
+        margin-bottom: 15px;
+        padding: 13px;
+    }
+
+
+    /* MEN / WOMEN PRODUCT GRID */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .product-card img {
+        height: 300px;
+    }
+
+
+    /* COLLECTION HEADER */
+    .collection-header {
+        padding: 18px 20px;
+        margin-bottom: 18px;
+    }
+
+    .collection-header h2 {
+        font-size: 23px;
+        letter-spacing: 1px;
+    }
+
+    .filter-btn {
+        padding: 9px 15px;
+        font-size: 10px;
+    }
+
+
+    /* FILTER BOX */
+    .filter-box {
+        width: calc(100% - 40px);
+        margin: 0 20px 20px auto;
+        padding: 18px;
+    }
+
+
+    /* ABOUT */
+    .about {
+        min-height: 350px;
+        padding: 50px 22px;
+    }
+
+    .about-text h2 {
+        font-size: 30px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+
+    /* CONTACT */
+    .contact-section {
+        padding: 50px 20px;
+    }
+
+    .contact-content {
+        margin-bottom: 35px;
+    }
+
+    .contact-content h1 {
+        font-size: 30px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contact-info {
+        padding: 30px 25px;
+    }
+
+    .contact-form {
+        padding: 25px 20px;
+    }
+
+
+    /* FOOTER */
+    .footer {
+        padding: 45px 20px;
+    }
+
+    .footer h2 {
+        font-size: 22px;
+        letter-spacing: 4px;
+    }
+
+    .footer p {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 480px) {
+
+    .hero {
+        height: 460px;
+        min-height: 460px;
+    }
+
+    .fashion-slider,
+    .slider-track {
+        height: 460px;
+    }
+
+    .slider-track img {
+        width: 150px;
+        height: 460px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+    }
+
+    .hero-content p:first-child {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero-content p {
+        font-size: 12px;
+    }
+
+    .products {
+        gap: 10px;
+    }
+
+    .product-image {
+        height: 230px;
+    }
+
+    .product-grid {
+        gap: 10px;
+    }
+
+    .product-card img {
+        height: 260px;
+    }
+
+    .collection-header {
+        padding: 16px;
+    }
+
+    .collection-header h2 {
+        font-size: 20px;
+    }
+
+    .filter-btn {
+        padding: 8px 12px;
+        font-size: 9px;
+    }
+
+    .category img {
+        height: 350px;
+    }
+}
