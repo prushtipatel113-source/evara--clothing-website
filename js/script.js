@@ -15,12 +15,6 @@ loadComponent("navbar", "../Components/navbar.html");
 loadComponent("footer", "../Components/footer.html");
 
 
-function addToCart(productName) {
-
-    alert(productName + " added to your bag!");
-
-}
-
 
 function sendToWhatsApp(event) {
 
