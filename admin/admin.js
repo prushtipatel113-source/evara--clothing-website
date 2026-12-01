@@ -22,11 +22,7 @@ function addProduct() {
             status: status
         };
 
-        let products = JSON.parse(localStorage.getItem("evaraProducts")) || [];
-
-        products.push(product);
-
-        localStorage.setItem("evaraProducts", JSON.stringify(products));
+        BackendAddProduct(product);
 
         if (status === "active") {
         alert("Product added successfully and is ACTIVE.");
@@ -50,7 +46,7 @@ function addProduct() {
 
 function deleteProduct(index) {
 
-    let products = JSON.parse(localStorage.getItem("evaraProducts")) || [];
+    let products = getProducts();
 
     let confirmDelete = confirm("Are you sure you want to delete this product?");
 
@@ -58,9 +54,9 @@ function deleteProduct(index) {
         return;
     }
 
-    products.splice(index, 1);
+    let product = products[index];
 
-    localStorage.setItem("evaraProducts", JSON.stringify(products));
+    backendDeleteProduct(product.id);
 
     displayProducts();
     updateDashboard();
@@ -89,7 +85,7 @@ updateDashboard();
 
 function displayProducts() {
 
-    let products = JSON.parse(localStorage.getItem("evaraProducts")) || [];
+    let products = getProducts();
 
     let productList = document.getElementById("product-list");
 
@@ -225,8 +221,7 @@ function closeAddProductForm() {
 
 function editProduct(index) {
 
-    let products = JSON.parse(localStorage.getItem("evaraProducts")) || [];
-
+    let products =  getProducts();
     let product = products[index];
 
     let form = document.createElement("div");
@@ -295,7 +290,7 @@ function editProduct(index) {
 
 function saveEditedProduct(index) {
 
-    let products = JSON.parse(localStorage.getItem("evaraProducts")) || [];
+    let products = getProducts();
 
     let product = products[index];
 
@@ -309,9 +304,11 @@ function saveEditedProduct(index) {
         return;
     }
 
-    product.name = name;
-    product.price = price;
-    product.status = status;
+    let updatedProduct = {
+        name: name,
+        price: price,
+        status: status
+    };
 
     if (image) {
 
@@ -319,14 +316,9 @@ function saveEditedProduct(index) {
 
         reader.onload = function(event) {
 
-            product.image = event.target.result;
+            updatedProduct.image = event.target.result;
 
-            products[index] = product;
-
-            localStorage.setItem(
-                "evaraProducts",
-                JSON.stringify(products)
-            );
+            updateProduct(product.id, updatedProduct);
 
             displayProducts();
             updateDashboard();
@@ -340,12 +332,7 @@ function saveEditedProduct(index) {
 
     } else {
 
-        products[index] = product;
-
-        localStorage.setItem(
-            "evaraProducts",
-            JSON.stringify(products)
-        );
+        updateProduct(product.id, updatedProduct);
 
         displayProducts();
         updateDashboard();
