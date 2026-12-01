@@ -14,92 +14,89 @@
 
     <div class="admin-container">
 
-        <aside class="sidebar">
+    
 
-            <h2>EVARA</h2>
-            <p>Admin Panel</p>
-
-            <nav>
-                <a href="#">Dashboard</a>
-
-            </nav>
-
-        </aside>
-
-
+        <!-- Main Content -->
         <main class="main-content">
 
+            <!-- Header -->
             <header class="admin-header">
+                <div>
+                    <h2>EVARA</h2>
+                    <p>Admin Panel</p>
+                </div>
                 <h1>Dashboard</h1>
-                <button>Logout</button>
+
+                
             </header>
 
 
+            <!-- Dashboard Cards -->
             <section class="dashboard">
 
                 <div class="card">
                     <h3>Total Products</h3>
-                    <p>0</p>
+                    <p id="total-products">0</p>
                 </div>
 
                 <div class="card">
                     <h3>Active Products</h3>
-                    <p>0</p>
+                    <p id="active-products">0</p>
                 </div>
 
                 <div class="card">
                     <h3>Inactive Products</h3>
-                    <p>0</p>
+                    <p id="inactive-products">0</p>
                 </div>
 
             </section>
 
 
+            <!-- Products Section -->
             <section class="products-section">
 
-    <div class="products-header">
+                <div class="products-header">
 
-        <div>
-            <h2>Products</h2>
-            <p>Manage all EVARA products</p>
-        </div>
+                    <div>
+                        <h2>Products</h2>
+                        <p>Manage all EVARA products</p>
+                    </div>
 
-        <button class="add-product" onclick="showAddProductForm()">
-            Add Product
-        </button>
+                    <button
+                        class="add-product"
+                        onclick="showAddProductForm()">
+                        Add Product
+                    </button>
 
-    </div>
+                </div>
 
 
-    <div class="product-table-container">
+                <!-- Product Table -->
+                <div class="product-table-container">
 
-        <table class="product-table">
+                    <table class="product-table">
 
-            <thead>
-                <tr>
-                    <th>Product Image</th>
-                    <th>Product Name</th>
-                    <th>Price</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+                        <thead>
 
-            <tbody id="product-list">
+                            <tr>
+                                <th>Product Image</th>
+                                <th>Product Name</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
 
-            </tbody>
+                        </thead>
 
-        </table>
 
-    </div>
+                        <tbody id="product-list">
 
-</section>
+                            <!-- Products will come here -->
 
-                
-            </div>
+                        </tbody>
 
-                <div id="product-list">
-                    <!-- Products will come here -->
+                    </table>
+
                 </div>
 
             </section>
@@ -108,7 +105,11 @@
 
     </div>
 
+
+    <!-- JavaScript -->
+    <script src="../backend/fakeBackend.js"></script>
     <script src="admin.js"></script>
+
 
 </body>
 
