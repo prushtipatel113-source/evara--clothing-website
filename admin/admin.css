@@ -298,3 +298,144 @@ body {
     background: #eee;
     color: #222;
 }
+
+/* =========================
+   RESPONSIVE ADMIN PANEL
+========================= */
+
+@media (max-width: 768px) {
+
+    .admin-container {
+        flex-direction: column;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .sidebar h2 {
+        font-size: 24px;
+    }
+
+    .sidebar nav {
+        margin-top: 20px;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+    }
+
+    /* Main Content */
+    .main-content {
+        width: 100%;
+        padding: 20px;
+    }
+
+    /* Header */
+    .admin-header h1 {
+        font-size: 24px;
+    }
+
+    /* Dashboard Cards */
+    .dashboard {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    /* Products Section */
+    .products-section {
+        padding: 15px;
+        margin-top: 25px;
+    }
+
+    .products-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .products-header h2 {
+        font-size: 22px;
+    }
+
+    .add-product {
+        width: 100%;
+    }
+
+    /* Product Table */
+    .product-table-container {
+        overflow-x: auto;
+    }
+
+    .product-table {
+        min-width: 700px;
+    }
+
+}
+
+
+/* Small Mobile */
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .sidebar {
+        padding: 18px 15px;
+    }
+
+    .sidebar h2 {
+        font-size: 22px;
+    }
+
+    .admin-header h1 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card p {
+        font-size: 26px;
+    }
+
+    .products-section {
+        padding: 12px;
+    }
+
+    .product-table {
+        min-width: 650px;
+    }
+
+    .product-table th,
+    .product-table td {
+        padding: 12px;
+    }
+
+}
+
+/* Horizontal Product Table */
+
+.product-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.product-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+.product-table th,
+.product-table td {
+    white-space: nowrap;
+}
