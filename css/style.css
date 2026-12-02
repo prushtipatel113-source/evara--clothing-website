@@ -1972,7 +1972,10 @@ button:hover {
 }
 
 #backend-products {
-    display: contents;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    width: 100%;
 }
 
 #backend-products:empty {
