@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EVARA | Admin Panel</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+    
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="admin-header">
+                <div>
+                    <h2>EVARA</h2>
+                    <p>Admin Panel</p>
+                </div>
+                <h1>Dashboard</h1>
+
+                
+            </header>
+
+
+            <!-- Dashboard Cards -->
+            <section class="dashboard">
+
+                <div class="card">
+                    <h3>Total Products</h3>
+                    <p id="total-products">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Active Products</h3>
+                    <p id="active-products">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Inactive Products</h3>
+                    <p id="inactive-products">0</p>
+                </div>
+
+            </section>
+
+
+            <!-- Products Section -->
+            <section class="products-section">
+
+                <div class="products-header">
+
+                    <div>
+                        <h2>Products</h2>
+                        <p>Manage all EVARA products</p>
+                    </div>
+
+                    <button
+                        class="add-product"
+                        onclick="showAddProductForm()">
+                        Add Product
+                    </button>
+
+                </div>
+
+
+                <!-- Product Table -->
+                <div class="product-table-container">
+
+                    <table class="product-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Product Image</th>
+                                <th>Product Name</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="product-list">
+
+                            <!-- Products will come here -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="../backend/fakeBackend.js"></script>
+    <script src="admin.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Men | EVARA</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div id="header"></div>
+
+    <!-- Navbar -->
+    <div id="navbar"></div>
+
+
+
+
+    <!-- Men's Products -->
+
+    <section class="products-section">
+
+        <div class="collection-header">
+
+        
+        <h2>MEN'S COLLECTION</h2>
+
+        <button class="filter-btn" onclick="toggleFilter()">
+            ☰ FILTER
+        </button>
+
+    </div>
+
+    <div id="filterBox" class="filter-box">
+
+        <h3>FILTER</h3>
+
+    
+
+        <select id="sortPrice" onchange="sortProducts()">
+
+            <option value="">Select</option>
+
+            <option value="low">Price: Low to High</option>
+
+            <option value="high">Price: High to Low</option>
+
+        </select>
+
+    </div>
+
+
+        <div class="products">
+
+
+            <div class="product">
+
+                <div class="product-image">
+                    <img src="../image/Shirt.jpg" alt="Shirt">
+                </div>
+
+                <h3>Shirt</h3>
+
+                <p>₹999</p>
+
+                <button onclick="addToCart('Shirt', 'Rs.999')">
+                    ADD TO BAG
+                </button>
+
+            </div>
+
+
+            <div class="product">
+
+                <div class="product-image">
+                    <img src="../image/Jacket.jpg" alt="Jacket">
+                </div>
+
+                <h3>Jacket</h3>
+
+                <p>₹1,799</p>
+
+                <button onclick="addToCart('Jacket', 'Rs.1,799')">
+                    ADD TO BAG
+                </button>
+
+            </div>
+
+
+            <div class="product">
+
+                <div class="product-image">
+                    <img src="../image/Basic Tshirt.jpg" alt="Basic Tshirt">
+                </div>
+
+                <h3>Basic T-Shirt</h3>
+
+                <p>₹899</p>
+
+                <button onclick="addToCart('Basic T-Shirt', 'Rs.899')">
+                    ADD TO BAG
+                </button>
+
+            </div>
+
+
+            <div class="product">
+
+                <div class="product-image">
+                    <img src="../image/casual pants.jpg" alt="Casual pants">
+                </div>
+
+                <h3>Casual Pants</h3>
+
+                <p>₹1,499</p>
+
+                <button onclick="addToCart('Casual Pants', 'Rs.1,499')">
+                    ADD TO BAG
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+
+    <!-- JavaScript -->
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>
