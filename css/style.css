@@ -1974,3 +1974,7 @@ button:hover {
 #backend-products {
     display: contents;
 }
+
+#backend-products:empty {
+    display: none;
+}
