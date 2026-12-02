@@ -83,7 +83,7 @@ function displayBackendProducts() {
 
         let productDiv = document.createElement("div");
 
-        productDiv.className = "product-card";
+        productDiv.className = "product";
 
         productDiv.innerHTML = `
             <div class="product-image">

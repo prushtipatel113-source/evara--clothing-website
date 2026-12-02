@@ -1981,3 +1981,7 @@ button:hover {
 #backend-products:empty {
     display: none;
 }
+
+#backend-products {
+    display: contents;
+}
