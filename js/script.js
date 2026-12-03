@@ -1,3 +1,11 @@
+const SUPABASE_URL = "https://wcderjycmmgiwqnxkdpe.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ybIuE07nxmoNqW6AYvy8Sw_gv2Yw3wQ";
+
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
 function loadComponent(id, file) {
 
     fetch(file)
