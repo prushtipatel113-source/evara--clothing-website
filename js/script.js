@@ -94,3 +94,4 @@ function addToCart(productName, price) {
     window.open(whatsappURL, "_blank");
 }
 
+console.log("Supabase connected:", supabaseClient);
