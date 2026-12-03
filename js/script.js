@@ -94,10 +94,10 @@ function addToCart(productName, price) {
     window.open(whatsappURL, "_blank");
 }
 
-console.log("Supabase connected:", supabaseClient);
+console.log("Supabase connected:", window.supabaseClient);
 
 async function testSupabase() {
-    const { data, error } = await supabaseClient
+    const { data, error } = await window.supabaseClient
         .from("products")
         .select("*");
 
