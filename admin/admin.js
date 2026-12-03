@@ -1,4 +1,21 @@
-function addProduct() {
+async function getProducts() {
+
+    const { data, error } = await supabaseClient
+        .from("products")
+        .select("*")
+        .order("id", { ascending: false });
+
+    if (error) {
+        console.error("Error loading products:", error);
+        return [];
+    }
+
+    return data;
+}
+
+
+// ADD PRODUCT
+async function addProduct() {
 
     let name = document.getElementById("productName").value;
     let price = document.getElementById("productPrice").value;
@@ -12,41 +29,39 @@ function addProduct() {
 
     let reader = new FileReader();
 
-    reader.onload = function (event) {
+    reader.onload = async function(event) {
 
         let product = {
-            id: Date.now(),
             name: name,
             price: price,
             image: event.target.result,
             status: status
         };
 
-        BackendAddProduct(product);
+        const { error } = await supabaseClient
+            .from("products")
+            .insert([product]);
 
-        if (status === "active") {
-        alert("Product added successfully and is ACTIVE.");
-        } else {
-        alert("Product added successfully and is INACTIVE.");
+        if (error) {
+            console.error("Error adding product:", error);
+            alert("Product add nahi hua.");
+            return;
         }
 
-        document.getElementById("productName").value = "";
-        document.getElementById("productPrice").value = "";
-        document.getElementById("productImage").value = "";
-        document.getElementById("productStatus").value = "active";
+        alert("Product added successfully!");
 
         closeAddProductForm();
-            displayProducts();
-            updateDashboard();
+
+        await displayProducts();
+        await updateDashboard();
     };
 
     reader.readAsDataURL(image);
 }
 
 
-function deleteProduct(index) {
-
-    let products = getProducts();
+// DELETE PRODUCT
+async function deleteProduct(id) {
 
     let confirmDelete = confirm("Are you sure you want to delete this product?");
 
@@ -54,17 +69,28 @@ function deleteProduct(index) {
         return;
     }
 
-    let product = products[index];
+    const { error } = await supabaseClient
+        .from("products")
+        .delete()
+        .eq("id", id);
 
-    backendDeleteProduct(product.id);
+    if (error) {
+        console.error("Error deleting product:", error);
+        alert("Product delete nahi hua.");
+        return;
+    }
 
-    displayProducts();
-    updateDashboard();
+    alert("Product deleted successfully!");
+
+    await displayProducts();
+    await updateDashboard();
 }
 
-function updateDashboard() {
 
-    let products = JSON.parse(localStorage.getItem("evaraProducts")) || [];
+// DASHBOARD
+async function updateDashboard() {
+
+    let products = await getProducts();
 
     let total = products.length;
 
@@ -81,17 +107,17 @@ function updateDashboard() {
     document.querySelector(".card:nth-child(3) p").textContent = inactive;
 }
 
-updateDashboard();
 
-function displayProducts() {
+// DISPLAY PRODUCTS
+async function displayProducts() {
 
-    let products = getProducts();
+    let products = await getProducts();
 
     let productList = document.getElementById("product-list");
 
     productList.innerHTML = "";
 
-    products.forEach(function(product, index) {
+    products.forEach(function(product) {
 
         let row = document.createElement("tr");
 
@@ -134,13 +160,13 @@ function displayProducts() {
 
                 <button 
                     class="edit-btn"
-                    onclick="editProduct(${index})">
+                    onclick="editProduct(${product.id})">
                     Edit
                 </button>
 
                 <button 
                     class="delete-btn"
-                    onclick="deleteProduct(${index})">
+                    onclick="deleteProduct(${product.id})">
                     Delete
                 </button>
 
@@ -153,8 +179,8 @@ function displayProducts() {
     });
 }
 
-displayProducts();
 
+// SHOW ADD PRODUCT FORM
 function showAddProductForm() {
 
     let form = document.createElement("div");
@@ -168,15 +194,31 @@ function showAddProductForm() {
             <h2>Add New Product</h2>
 
             <label>Product Name</label>
-            <input type="text" id="productName" placeholder="Enter product name">
+
+            <input 
+                type="text" 
+                id="productName" 
+                placeholder="Enter product name"
+            >
 
             <label>Price</label>
-            <input type="number" id="productPrice" placeholder="Enter price">
+
+            <input 
+                type="number" 
+                id="productPrice" 
+                placeholder="Enter price"
+            >
 
             <label>Product Image</label>
-            <input type="file" id="productImage" accept="image/*">
+
+            <input 
+                type="file" 
+                id="productImage" 
+                accept="image/*"
+            >
 
             <label>Status</label>
+
             <select id="productStatus">
 
                 <option value="active">
@@ -209,6 +251,7 @@ function showAddProductForm() {
 }
 
 
+// CLOSE ADD FORM
 function closeAddProductForm() {
 
     let form = document.querySelector(".add-product-popup");
@@ -219,10 +262,20 @@ function closeAddProductForm() {
 
 }
 
-function editProduct(index) {
 
-    let products =  getProducts();
-    let product = products[index];
+// EDIT PRODUCT
+async function editProduct(id) {
+
+    let products = await getProducts();
+
+    let product = products.find(function(item) {
+        return item.id === id;
+    });
+
+    if (!product) {
+        alert("Product not found.");
+        return;
+    }
 
     let form = document.createElement("div");
 
@@ -235,6 +288,7 @@ function editProduct(index) {
             <h2>Edit Product</h2>
 
             <label>Product Name</label>
+
             <input 
                 type="text" 
                 id="editProductName" 
@@ -242,6 +296,7 @@ function editProduct(index) {
             >
 
             <label>Price</label>
+
             <input 
                 type="number" 
                 id="editProductPrice" 
@@ -249,6 +304,7 @@ function editProduct(index) {
             >
 
             <label>Product Image</label>
+
             <input 
                 type="file" 
                 id="editProductImage" 
@@ -271,7 +327,7 @@ function editProduct(index) {
 
             <div class="popup-buttons">
 
-                <button onclick="saveEditedProduct(${index})">
+                <button onclick="saveEditedProduct(${product.id})">
                     Save Changes
                 </button>
 
@@ -288,11 +344,9 @@ function editProduct(index) {
     document.body.appendChild(form);
 }
 
-function saveEditedProduct(index) {
 
-    let products = getProducts();
-
-    let product = products[index];
+// SAVE EDITED PRODUCT
+async function saveEditedProduct(id) {
 
     let name = document.getElementById("editProductName").value;
     let price = document.getElementById("editProductPrice").value;
@@ -314,35 +368,46 @@ function saveEditedProduct(index) {
 
         let reader = new FileReader();
 
-        reader.onload = function(event) {
+        reader.onload = async function(event) {
 
             updatedProduct.image = event.target.result;
 
-            updateProduct(product.id, updatedProduct);
-
-            displayProducts();
-            updateDashboard();
-
-            closeEditProductForm();
-
-            alert("Product updated successfully.");
+            await updateProductInSupabase(id, updatedProduct);
         };
 
         reader.readAsDataURL(image);
 
     } else {
 
-        updateProduct(product.id, updatedProduct);
-
-        displayProducts();
-        updateDashboard();
-
-        closeEditProductForm();
-
-        alert("Product updated successfully.");
+        await updateProductInSupabase(id, updatedProduct);
     }
 }
 
+
+// UPDATE PRODUCT
+async function updateProductInSupabase(id, updatedProduct) {
+
+    const { error } = await supabaseClient
+        .from("products")
+        .update(updatedProduct)
+        .eq("id", id);
+
+    if (error) {
+        console.error("Error updating product:", error);
+        alert("Product update nahi hua.");
+        return;
+    }
+
+    alert("Product updated successfully!");
+
+    closeEditProductForm();
+
+    await displayProducts();
+    await updateDashboard();
+}
+
+
+// CLOSE EDIT FORM
 function closeEditProductForm() {
 
     let form = document.querySelector(".add-product-popup");
@@ -350,4 +415,10 @@ function closeEditProductForm() {
     if (form) {
         form.remove();
     }
+
 }
+
+
+// LOAD PRODUCTS
+displayProducts();
+updateDashboard();
