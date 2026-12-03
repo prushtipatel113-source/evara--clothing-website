@@ -95,3 +95,17 @@ function addToCart(productName, price) {
 }
 
 console.log("Supabase connected:", supabaseClient);
+
+async function testSupabase() {
+    const { data, error } = await supabaseClient
+        .from("products")
+        .select("*");
+
+    if (error) {
+        console.error("Supabase Database Error:", error);
+    } else {
+        console.log("Supabase Database Connected:", data);
+    }
+}
+
+testSupabase();
