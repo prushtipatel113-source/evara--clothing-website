@@ -102,9 +102,11 @@ async function updateDashboard() {
         return product.status === "inactive";
     }).length;
 
-    document.querySelector(".card:nth-child(1) p").textContent = total;
-    document.querySelector(".card:nth-child(2) p").textContent = active;
-    document.querySelector(".card:nth-child(3) p").textContent = inactive;
+    document.getElementById("total-products").textContent = total;
+
+    document.getElementById("active-products").textContent = active;
+
+    document.getElementById("inactive-products").textContent = inactive;
 }
 
 

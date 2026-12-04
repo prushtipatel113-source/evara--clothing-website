@@ -110,3 +110,62 @@ async function testSupabase() {
 }
 
 testSupabase();
+
+
+
+async function displayBackendProducts() {
+
+    const container = document.getElementById("backend-products");
+
+    if (!container) return;
+
+    const { data, error } = await window.supabaseClient
+        .from("products")
+        .select("*")
+        .eq("status", "active")
+        .order("id", { ascending: false });
+
+    if (error) {
+        console.error("Product Display Error:", error);
+        return;
+    }
+
+    // Remove only previously loaded Supabase products
+    container.querySelectorAll(".supabase-product")
+        .forEach(el => el.remove());
+
+    if (!data || data.length === 0) return;
+
+    data.forEach(function(product) {
+
+    const imagePath = (
+        product.image.startsWith("http") ||
+        product.image.startsWith("data:image/")
+    )
+    ? product.image
+    : "../" + product.image;
+
+        const card = document.createElement("div");
+        card.className = "product supabase-product";
+
+        card.innerHTML = `
+            <div class="product-image">
+                <img src="${imagePath}" alt="${product.name}">
+            </div>
+
+            <h3>${product.name}</h3>
+
+            <p>₹${product.price}</p>
+
+            <button onclick="addToCart('${product.name}', 'Rs.${product.price}')">
+                ADD TO BAG
+            </button>
+        `;
+
+        container.prepend(card);
+
+    });
+
+}
+
+displayBackendProducts();

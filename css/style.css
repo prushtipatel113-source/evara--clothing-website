@@ -1971,10 +1971,13 @@ button:hover {
     z-index: 999;
 }
 
+
+/* SUPABASE PRODUCTS GRID */
+
 #backend-products {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
     width: 100%;
 }
 
@@ -1982,6 +1985,10 @@ button:hover {
     display: none;
 }
 
-#backend-products {
-    display: contents;
+@media (max-width: 768px) {
+    #backend-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
 }
+
