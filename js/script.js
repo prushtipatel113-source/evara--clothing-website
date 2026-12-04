@@ -105,6 +105,7 @@ async function testSupabase() {
         console.error("Supabase Database Error:", error);
     } else {
         console.log("Supabase Database Connected:", data);
+        console.table(data);
     }
 }
 
