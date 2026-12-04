@@ -1992,3 +1992,18 @@ button:hover {
     }
 }
 
+
+/* CLICKABLE EVARA LOGO */
+
+a.logo {
+    text-decoration: none;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+a.logo:hover {
+    text-decoration: none;
+    color: #222;
+    transform: scale(1.05);
+    transition: 0.3s ease;
+}
