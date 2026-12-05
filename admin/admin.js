@@ -21,19 +21,21 @@ async function addProduct() {
     let price = document.getElementById("productPrice").value;
     let image = document.getElementById("productImage").files[0];
     let status = document.getElementById("productStatus").value;
+    let gender = document.getElementById("productGender").value;
 
-    if (name === "" || price === "" || !image) {
-        alert("Please fill all product details.");
-        return;
-    }
-
+    if (name === "" || price === "" || !image || gender === "") {
+    alert("Please fill all product details.");
+    return;
+}
     let reader = new FileReader();
 
     reader.onload = async function(event) {
-
+    console.log("Selected Gender:", gender);
+    
         let product = {
             name: name,
             price: price,
+            gender: gender,
             image: event.target.result,
             status: status
         };
@@ -151,6 +153,10 @@ async function displayProducts() {
             </td>
 
             <td>
+                <span>${product.gender || "—"}</span>
+            </td>
+
+            <td>
                 <span class="${statusClass}">
                     ${statusText}
                 </span>
@@ -216,6 +222,15 @@ function showAddProductForm() {
                 id="productImage" 
                 accept="image/*"
             >
+
+            <label>Gender</label>
+
+            <select id="productGender">
+                <option value="">Select Gender</option>
+                <option value="Women">Women</option>
+                <option value="Men">Men</option>
+            </select>
+
 
             <label>Status</label>
 
@@ -303,6 +318,20 @@ async function editProduct(id) {
                 value="${product.price}"
             >
 
+            <label>Gender</label>
+
+            <select id="editProductGender">
+
+                <option value="Women" ${product.gender === "Women" ? "selected" : ""}>
+                    Women
+                </option>
+
+                <option value="Men" ${product.gender === "Men" ? "selected" : ""}>
+                    Men
+                </option>
+
+            </select>
+
             <label>Product Image</label>
 
             <input 
@@ -361,6 +390,7 @@ async function saveEditedProduct(id) {
     let updatedProduct = {
         name: name,
         price: price,
+        gender: gender,
         status: status
     };
 

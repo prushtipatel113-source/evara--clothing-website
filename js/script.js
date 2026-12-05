@@ -94,24 +94,6 @@ function addToCart(productName, price) {
     window.open(whatsappURL, "_blank");
 }
 
-console.log("Supabase connected:", window.supabaseClient);
-
-async function testSupabase() {
-    const { data, error } = await window.supabaseClient
-        .from("products")
-        .select("*");
-
-    if (error) {
-        console.error("Supabase Database Error:", error);
-    } else {
-        console.log("Supabase Database Connected:", data);
-        console.table(data);
-    }
-}
-
-testSupabase();
-
-
 
 async function displayBackendProducts() {
 
