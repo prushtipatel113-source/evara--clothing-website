@@ -95,11 +95,8 @@ function addToCart(productName, price) {
 }
 
 
+
 async function displayBackendProducts() {
-
-    const container = document.getElementById("backend-products");
-
-    if (!container) return;
 
     const { data, error } = await window.supabaseClient
         .from("products")
@@ -112,42 +109,112 @@ async function displayBackendProducts() {
         return;
     }
 
-    // Remove only previously loaded Supabase products
-    container.querySelectorAll(".supabase-product")
-        .forEach(el => el.remove());
+    const products = data || [];
 
-    if (!data || data.length === 0) return;
+    const currentPage = window.location.pathname.toLowerCase();
 
-    data.forEach(function(product) {
+    // Create product card
+    function createProductCard(product) {
 
-    const imagePath = (
-        product.image.startsWith("http") ||
-        product.image.startsWith("data:image/")
-    )
-    ? product.image
-    : "../" + product.image;
+        const imagePath = (
+            product.image &&
+            (product.image.startsWith("http") ||
+             product.image.startsWith("data:image/"))
+        )
+        ? product.image
+        : "../" + product.image;
 
         const card = document.createElement("div");
+
         card.className = "product supabase-product";
 
-        card.innerHTML = `
-            <div class="product-image">
-                <img src="${imagePath}" alt="${product.name}">
-            </div>
+        const image = document.createElement("img");
+        image.src = imagePath;
+        image.alt = product.name;
 
-            <h3>${product.name}</h3>
+        const imageBox = document.createElement("div");
+        imageBox.className = "product-image";
+        imageBox.appendChild(image);
 
-            <p>₹${product.price}</p>
+        const name = document.createElement("h3");
+        name.textContent = product.name;
 
-            <button onclick="addToCart('${product.name}', 'Rs.${product.price}')">
-                ADD TO BAG
-            </button>
-        `;
+        const price = document.createElement("p");
+        price.textContent = "₹" + product.price;
 
-        container.prepend(card);
+        const button = document.createElement("button");
+        button.textContent = "ADD TO BAG";
+        button.addEventListener("click", function() {
+            addToCart(product.name, "Rs." + product.price);
+        });
 
-    });
+        card.append(imageBox, name, price, button);
+
+        return card;
+    }
+
+    // Display products in a container
+    function showProducts(container, filteredProducts) {
+
+        if (!container) return;
+
+        container.querySelectorAll(".supabase-product")
+            .forEach(el => el.remove());
+
+        filteredProducts.forEach(function(product) {
+            container.prepend(createProductCard(product));
+        });
+    }
+
+    // COLLECTION PAGE
+    if (currentPage.endsWith("/collection.html")) {
+
+        showProducts(
+            document.getElementById("backend-products"),
+            products
+        );
+
+        showProducts(
+            document.getElementById("women-backend-products"),
+            products.filter(p =>
+                (p.gender || "").toLowerCase() === "women"
+            )
+        );
+
+        showProducts(
+            document.getElementById("men-backend-products"),
+            products.filter(p =>
+                (p.gender || "").toLowerCase() === "men"
+            )
+        );
+
+    }
+
+    // WOMEN PAGE
+    else if (currentPage.endsWith("/women.html")) {
+
+        showProducts(
+            document.getElementById("backend-products"),
+            products.filter(p =>
+                (p.gender || "").toLowerCase() === "women"
+            )
+        );
+
+    }
+
+    // MEN PAGE
+    else if (currentPage.endsWith("/men.html")) {
+
+        showProducts(
+            document.getElementById("backend-products"),
+            products.filter(p =>
+                (p.gender || "").toLowerCase() === "men"
+            )
+        );
+
+    }
 
 }
 
 displayBackendProducts();
+

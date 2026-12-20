@@ -77,7 +77,7 @@ async function deleteProduct(id) {
         .eq("id", id);
 
     if (error) {
-        console.error("Error deleting product:", error);
+        console.error("Delete Error Details:", JSON.stringify(error, null, 2));
         alert("Product delete nahi hua.");
         return;
     }
